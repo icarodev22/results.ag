@@ -8,7 +8,7 @@
     try {
       gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }) || canvas.getContext('experimental-webgl');
     } catch (e) { gl = null; }
-    function fail() { if (fallbackImg) fallbackImg.hidden = false; canvas.style.display = 'none'; }
+    function fail() { if (fallbackImg) { if (!fallbackImg.getAttribute('src') && fallbackImg.getAttribute('data-src')) fallbackImg.src = fallbackImg.getAttribute('data-src'); fallbackImg.hidden = false; } canvas.style.display = 'none'; }
     if (!gl) { fail(); return; }
 
     var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';

@@ -9,7 +9,7 @@ Como abrir
 
 Páginas
 - index.html ...... Home: abertura, herói, carrossel 3D, serviços, como funciona, comparativo, contato e rodapé
-- projetos.html ... Projetos com as gravações reais dos sites
+- projetos.html ... Projetos com prévia ao vivo (iframe sob demanda) e captura real de cada site
 - contato.html .... Contato com o formulário que abre o WhatsApp
 
 assets/
@@ -17,11 +17,29 @@ assets/
 - static.css .......... complementos da versão estática (globo, abertura, estados)
 - js/globe.js ......... globo verde de fundo (WebGL)
 - js/intro.js ......... abertura: globo neon com o R, órbita e seta de crescimento
-- js/site.js .......... menu, carrossel, formulário, barra do WhatsApp
+- js/site.js .......... menu, abertura, formulário, barra do WhatsApp
+- js/projects.js ...... DADOS DO PORTFÓLIO (nome, URL, categoria, ordem, status, prévia, capturas)
+- js/portfolio.js ..... carrossel 3D, prévias ao vivo, botão "Ao vivo" e visualizador interativo
+- projetos/ ........... capturas reais (WebP) de cada site, computador e celular
 - globe-green-still.jpg  imagem do globo para aparelhos sem WebGL
-- *-poster.jpg / *-preview.mp4  capturas e gravações reais da TicketX, XandBap e Veluna DJ
 - brand-globe.jpg ..... arte oficial do globo (usada como alternativa leve da abertura)
 - favicon.png / apple-touch-icon.png  ícones feitos a partir da arte oficial
 
 Para trocar textos, edite os arquivos .html. Para trocar cores, edite as variáveis no
 início de assets/site.css.
+
+Portfólio (atualizado em 24/12/2026)
+- Para adicionar ou editar um projeto, mude só assets/js/projects.js.
+- Capturas reais novas:  npm install  e depois  npm run capturar -- <slug>
+  (sem o slug, recaptura todos). Precisa do Google Chrome instalado.
+- npm run render .... atualiza o HTML pré-renderizado do portfólio (index e projetos)
+- npm run build ..... render + pasta dist/ com CSS/JS minificados, pronta para publicar
+- npm test .......... testes visuais nas 11 resoluções (com um servidor local na porta 8080)
+- Prévia ao vivo: só carrega quando o visitante para no projeto (mouse em cima do carrossel,
+  ou ao rolar até o projeto na página Projetos), no máximo 1 na home e 2 na página Projetos,
+  e é descarregada ao sair. No celular e em conexão lenta, a captura real aparece e o
+  visitante abre a prévia interativa em "Explorar prévia".
+- preview.embed: false quando o site bloqueia iframe (hoje: TicketX, X-Frame-Options SAMEORIGIN).
+  Para liberar, o site da TicketX precisaria permitir o domínio da Results em frame-ancestors.
+- status.state: 'online' só depois de validar o endereço. Sem isso o botão vira "Visitar site"
+  e o indicador verde não aparece.
